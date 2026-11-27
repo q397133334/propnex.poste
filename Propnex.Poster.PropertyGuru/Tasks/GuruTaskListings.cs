@@ -376,6 +376,13 @@ namespace Propnex.Poster.PropertyGuru.Tasks
                         {
                             listingV3.UnitDetails.Configuration.Bathrooms = 0;
                         }
+                        listingV3.UnitDetails.Dimensions = new DimensionsV3()
+                        {
+                            room = new FloorDimensionV3()
+                            {
+                                Size = new SizeV3() { Value = listing.Details.FloorArea }
+                            }
+                        };
 
                     }
                     listingV3.UnitDetails.IsAvailableNow = true;
@@ -498,6 +505,13 @@ namespace Propnex.Poster.PropertyGuru.Tasks
                             }
                         },
                         room = new FloorDimensionV3()
+                        {
+                            Size = new SizeV3()
+                            {
+                                Value = listing.Details.FloorArea,
+                                Uom = "sqft"
+                            }
+                        },
                     };
 
                     listingV3.UnitDetails.Electricity = new ElectricityV3()
@@ -518,7 +532,7 @@ namespace Propnex.Poster.PropertyGuru.Tasks
 
                     listingV3.UnitDetails.FloorLoadingCategory = listing.Details.FloorLoadingCategory;
 
-                    if (listing.Details.PropertyTypeCode.ToLower().Contains("hdb")) 
+                    if (listing.Details.PropertyTypeCode.ToLower().Contains("hdb"))
                     {
                         listingV3.UnitDetails.HdbTypeCode = listing.Details.HdbType;
                     }
@@ -527,7 +541,7 @@ namespace Propnex.Poster.PropertyGuru.Tasks
                         listingV3.UnitDetails.HdbTypeCode = null;
                     }
 
-                   
+
                     listingV3.UnitDetails.IsBumiLot = false;
 
                     listingV3.UnitDetails.IsHighCeiling = null;
